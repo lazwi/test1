@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Vert</title>
+<meta name="description" content="Grand Vert — café hours, service and reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+:root{
+  --deep-green:#0F5132; --gold:#D4AF37; --gold-soft:#E8CC6D; --beige:#F6F1E4; --near-black:#0A1710; --ink:#1B2A22; --ink-soft:#4B5A50;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:'Poppins',sans-serif; min-height:100vh; color:#fff;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(212,175,55,.18), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(15,81,50,.5), transparent 55%),
+    linear-gradient(160deg,#0A1710 0%, #0F2419 55%, #0A1710 100%);
+  display:flex; align-items:center; justify-content:center; padding:50px 18px;
+}
+.card{
+  width:100%; max-width:420px; text-align:center;
+}
+.avatar{
+  width:158px; height:158px; border-radius:50%; margin:0 auto 18px; border:3px solid var(--gold);
+  display:flex; align-items:center; justify-content:center; background:#fff; box-shadow:0 20px 50px -20px rgba(212,175,55,.5);
+  overflow:hidden; padding:20px;
+}
+.avatar img{width:100%; height:100%; object-fit:contain;}
+h1{font-family:'Playfair Display',serif; font-size:30px; font-weight:700; letter-spacing:.5px;}
+.tagline{font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--gold-soft); margin-top:8px;}
+
+.status-badge{
+  display:inline-flex; align-items:center; gap:8px; margin:22px auto 0; padding:9px 18px; border-radius:100px; font-size:12.5px; font-weight:600;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+}
+.status-badge .dot{width:8px; height:8px; border-radius:50%; box-shadow:0 0 0 4px rgba(255,255,255,.05);}
+.status-badge.open .dot{background:#3FCB7C;}
+.status-badge.closed .dot{background:#E05D5D;}
+
+.rating{
+  display:flex; align-items:center; justify-content:center; gap:8px; margin-top:16px; font-size:13px; color:#D9DED6;
+}
+.rating .stars{color:var(--gold); letter-spacing:2px;}
+
+.links{display:flex; flex-direction:column; gap:14px; margin-top:32px;}
+.link-btn{
+  display:flex; align-items:center; gap:14px; padding:16px 20px; border-radius:16px; background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(10px); text-decoration:none; color:#fff; transition:all .35s cubic-bezier(.2,.8,.2,1);
+}
+.link-btn:hover{background:rgba(212,175,55,.14); border-color:var(--gold-soft); transform:translateY(-3px);}
+.link-btn .ic{width:40px; height:40px; border-radius:50%; background:rgba(212,175,55,.15); display:flex; align-items:center; justify-content:center; color:var(--gold-soft); flex-shrink:0;}
+.link-btn .txt{text-align:left; flex:1;}
+.link-btn .txt .t{font-size:14.5px; font-weight:600;}
+.link-btn .txt .s{font-size:11.5px; color:#B7C0B9; margin-top:2px; font-weight:300;}
+.link-btn.primary{background:var(--gold); color:var(--near-black); border-color:var(--gold);}
+.link-btn.primary .ic{background:rgba(10,23,16,.15); color:var(--near-black);}
+.link-btn.primary .txt .s{color:rgba(10,23,16,.65);}
+.link-btn.primary:hover{background:var(--gold-soft);}
+
+.hours-box{
+  margin-top:34px; padding:22px; border-radius:16px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); text-align:left;
+}
+.hours-box h6{font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gold-soft); margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+.hours-row{display:flex; justify-content:space-between; font-size:13.5px; color:#D9DED6; padding:6px 0; border-bottom:1px dashed rgba(255,255,255,.08);}
+.hours-row:last-child{border-bottom:0;}
+.hours-row .today{color:var(--gold-soft); font-weight:600;}
+
+.reviews-box{margin-top:26px; display:flex; flex-direction:column; gap:12px;}
+.review-mini{
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:16px 18px; text-align:left;
+}
+.review-mini .stars{color:var(--gold); font-size:13px; margin-bottom:6px;}
+.review-mini p{font-size:13px; color:#D9DED6; font-weight:300; line-height:1.5;}
+.review-mini .who{font-size:11px; color:#8f978f; margin-top:8px; text-transform:uppercase; letter-spacing:1px;}
+
+footer{margin-top:40px; font-size:11px; color:#7d857d; text-align:center;}
+footer a{color:var(--gold-soft);}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="avatar"><img src="images/logo.png" alt="Grand Vert logo"></div>
+  <h1>Grand Vert</h1>
+  <div class="tagline">Café · Ezzahra, Tunisia</div>
+
+  <div class="status-badge" id="statusBadge">
+    <span class="dot"></span><span id="statusText">Checking hours…</span>
+  </div>
+  <div class="rating"><span class="stars">★★★★★</span> 4.9 · based on guest reviews</div>
+
+  <div class="links">
+    <a class="link-btn primary" href="tel:+21655091000">
+      <div class="ic"><i data-lucide="phone" style="width:18px"></i></div>
+      <div class="txt"><div class="t">Call Grand Vert</div><div class="s">+216 55 091 000</div></div>
+    </a>
+    <a class="link-btn" href="https://wa.me/21655091000" target="_blank">
+      <div class="ic"><i data-lucide="message-circle" style="width:18px"></i></div>
+      <div class="txt"><div class="t">Message on WhatsApp</div><div class="s">Quick questions & orders</div></div>
+    </a>
+    <a class="link-btn" href="https://www.instagram.com/legrandvertpremium" target="_blank" rel="noopener">
+      <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></div>
+      <div class="txt"><div class="t">Follow on Instagram</div><div class="s">@legrandvertpremium</div></div>
+    </a>
+    <a class="link-btn" href="https://www.facebook.com/profile.php?id=61575184875982" target="_blank" rel="noopener">
+      <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></div>
+      <div class="txt"><div class="t">Follow on Facebook</div><div class="s">Le Grand Vert Premium</div></div>
+    </a>
+    <a class="link-btn" href="https://www.google.com/maps?q=099+Avenue+02+Mars,+Ezzahra+2034,+Tunisia" target="_blank">
+      <div class="ic"><i data-lucide="map-pin" style="width:18px"></i></div>
+      <div class="txt"><div class="t">Get Directions</div><div class="s">099 Avenue 02 Mars, Ezzahra</div></div>
+    </a>
+  </div>
+
+  <div class="hours-box">
+    <h6><i data-lucide="clock" style="width:14px"></i> Opening Hours</h6>
+    <div id="hoursList"></div>
+  </div>
+
+  <div class="reviews-box">
+    <div class="review-mini"><div class="stars">★★★★★</div><p>"Best matcha in Ezzahra, hands down. Cozy spot to work from too."</p><div class="who">Amira B.</div></div>
+    <div class="review-mini"><div class="stars">★★★★★</div><p>"The mint mocktail is a whole experience. Great service every time."</p><div class="who">Karim T.</div></div>
+    <div class="review-mini"><div class="stars">★★★★★</div><p>"Lovely atmosphere, quick service, and the tiramisu is unreal."</p><div class="who">Sonia M.</div></div>
+  </div>
+
+  <footer>© <span id="year"></span> Grand Vert Café · <a href="index.html">Full Restaurant Site</a></footer>
+</div>
+
+<script>
+lucide.createIcons();
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const hoursList = document.getElementById('hoursList');
+const now = new Date();
+const todayIdx = now.getDay();
+days.forEach((d, i)=>{
+  const row = document.createElement('div');
+  row.className = 'hours-row' + (i===todayIdx ? '' : '');
+  row.innerHTML = `<span class="${i===todayIdx?'today':''}">${d}</span><span class="${i===todayIdx?'today':''}">07:00 AM – 11:00 PM</span>`;
+  hoursList.appendChild(row);
+});
+
+function updateStatus(){
+  const n = new Date();
+  const h = n.getHours() + n.getMinutes()/60;
+  const isOpen = h >= 7 && h < 23;
+  const badge = document.getElementById('statusBadge');
+  const text = document.getElementById('statusText');
+  badge.classList.toggle('open', isOpen);
+  badge.classList.toggle('closed', !isOpen);
+  text.textContent = isOpen ? 'Open Now · Closes 11:00 PM' : 'Closed Now · Opens 07:00 AM';
+}
+updateStatus();
+setInterval(updateStatus, 60000);
+</script>
+</body>
+</html>
